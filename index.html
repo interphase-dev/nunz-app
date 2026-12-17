@@ -603,7 +603,7 @@ try{store=JSON.parse(localStorage.getItem(STORAGE)||localStorage.getItem(LEGACY_
 if(!store||!Array.isArray(store.sellers)||typeof store.records!=='object')store={sellers:[],records:{},weeks:{},monthlyGoals:{},weekDrafts:{},drafts:{},demo:false,weeklySchema:'weekly-delta-four-v3',autoBackupOnWeek:true};
 store=migrateStore(store);
 let ui={page:(store.sellers.length?'ranking':'team'),year:today.getFullYear(),month:today.getMonth()+1,week:Math.min(4,Math.ceil(today.getDate()/7)),
-  rankPeriod:'month',mode:'amount',chartPeriod:'monthly',chartStyle:'bars',filter:'all',entryIds:[],entryIndex:0,editSellerId:null,deleteSellerId:null,adminExpanded:false};
+  rankPeriod:'month',mode:'percent',chartPeriod:'monthly',chartStyle:'bars',filter:'all',entryIds:[],entryIndex:0,editSellerId:null,deleteSellerId:null,adminExpanded:false};
 // The demo shows November 2026 by default; real installations start in the current month.
 if(store.demo){ui.year=2026;ui.month=11;ui.week=3;}
 let toastTimer;
@@ -1102,8 +1102,12 @@ async function renderPNG(svg,filename,share,shareDetails={title:'Nun’z Laborat
  try{
   const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob);
   const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=url;});
-  const w=Number(img.naturalWidth),h=Number(img.naturalHeight);const c=document.createElement('canvas');c.width=w;c.height=h;
-  let ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0);URL.revokeObjectURL(url);
+  const w=img.naturalWidth,h=img.naturalHeight;
+  // Renderizar a 3×, limitando área y dimensiones para exportar también desde móviles.
+  const scale=Math.min(3,8192/w,8192/h,Math.sqrt(16000000/(w*h)));
+  const c=document.createElement('canvas');c.width=Math.floor(w*scale);c.height=Math.floor(h*scale);
+  const ctx=c.getContext('2d');ctx.scale(c.width/w,c.height/h);ctx.imageSmoothingQuality='high';
+  ctx.fillStyle='white';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0);URL.revokeObjectURL(url);
   // Embed the actual Nun'z logo in the exported PNG, with its preserved proportions.
   let official=$('#brandLogo');if(official&&official.complete&&official.naturalWidth){let aspect=official.naturalWidth/official.naturalHeight;let logoW=280,logoH=logoW/aspect;ctx.drawImage(official,(w-logoW)/2,10,logoW,logoH);}
   const png=await new Promise(res=>c.toBlob(res,'image/png'));

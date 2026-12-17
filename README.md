@@ -1,3 +1,8 @@
+## v19 — Histórico en porcentaje e imágenes de mayor resolución
+
+- El histórico abre por defecto en porcentaje de cumplimiento; Valor total (Q) sigue disponible.
+- Las imágenes descargadas y compartidas de ranking e histórico (barras, líneas y tabla) se renderizan a 3×: normalmente 3240 px de ancho, con la misma proporción y contenido. Las imágenes largas ajustan la escala a un máximo de 16 megapíxeles y 8192 px por lado para facilitar su exportación en móvil.
+
 ## v17 — Cumplimiento al registrar y resumen completo del ranking
 
 - Al registrar ventas, el porcentaje frente a la meta mensual aparece a la derecha del nombre y se actualiza al escribir ventas o meta. Los campos vacíos o inválidos muestran «—».
