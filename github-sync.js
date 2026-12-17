@@ -6,7 +6,7 @@
   'use strict';
   const CFG_KEY = 'nunz-gh-sync-config-v1';
   const DB_NAME = 'nunz-gh-private-device-v1';
-  const OWNER = 'jmsett', REPO = 'nunz-datos', FILE = 'datos/estado.json';
+  const OWNER = 'interphase-dev', REPO = 'nunz-datos', FILE = 'datos/estado.json';
   const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
   const now = () => new Date().toISOString();
   const safeParse = (raw, fallback) => { try { return JSON.parse(raw); } catch { return fallback; } };

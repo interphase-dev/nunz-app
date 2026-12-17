@@ -48,7 +48,7 @@ El cambio afecta tanto al ranking en pantalla como al ranking PNG exportado; el 
 
 ## Publicación
 
-Sustituye los archivos en `jmsett/nunz-app` con los de este ZIP y publica a `main`. `sw.js` incorpora una versión de caché nueva para que la PWA reciba la actualización cuando vuelva a abrirse con internet.
+Sustituye los archivos en `interphase-dev/nunz-app` con los de este ZIP y publica a `main`. `sw.js` incorpora una versión de caché nueva para que la PWA reciba la actualización cuando vuelva a abrirse con internet.
 
 # Nun’z v12 — Sincronización discreta y modo consulta seguro
 
@@ -65,7 +65,7 @@ Actualización sobre v11. Conserva los mismos identificadores de almacenamiento 
 
 ## Despliegue
 
-Copia todos los archivos de este paquete a `jmsett/nunz-app` y publica con GitHub Pages desde `main`. No subas tokens ni archivos `estado.json` de ventas al repositorio público.
+Copia todos los archivos de este paquete a `interphase-dev/nunz-app` y publica con GitHub Pages desde `main`. No subas tokens ni archivos `estado.json` de ventas al repositorio público.
 
 ## Importante
 
@@ -90,17 +90,17 @@ Vincula el iPhone del usuario principal en modo **Registrar y sincronizar**, y u
 
 Esta versión agrega sincronización opcional con **dos repositorios separados**:
 
-- `jmsett/nunz-app`: PWA pública alojada con GitHub Pages. No debe contener secretos ni ventas reales.
-- `jmsett/nunz-datos`: repositorio **privado** con un archivo `datos/estado.json`, creado por la propia PWA al activar la primera copia.
+- `interphase-dev/nunz-app`: PWA pública alojada con GitHub Pages. No debe contener secretos ni ventas reales.
+- `interphase-dev/nunz-datos`: repositorio **privado** con un archivo `datos/estado.json`, creado por la propia PWA al activar la primera copia.
 
 El almacenamiento local sigue funcionando sin conexión. Los datos se envían a GitHub cuando la aplicación está abierta y conectada. No hay sincronización garantizada en segundo plano con la PWA cerrada en iOS.
 
 ## Publicación de esta versión
 
 1. Haz una copia de seguridad JSON desde tu PWA anterior **antes de cambiar de versión**.
-2. Sustituye los archivos de la raíz de `jmsett/nunz-app` por el contenido de este ZIP, conservando la estructura de directorios.
+2. Sustituye los archivos de la raíz de `interphase-dev/nunz-app` por el contenido de este ZIP, conservando la estructura de directorios.
 3. `git add -A && git commit -m "Nunz: sincronización GitHub v10" && git push origin main`
-4. Abre `https://jmsett.github.io/nunz-app/` con internet; recarga una vez si el service worker todavía muestra la versión anterior.
+4. Abre `https://interphase-dev.github.io/nunz-app/` con internet; recarga una vez si el service worker todavía muestra la versión anterior.
 5. Ve a **Equipo de ventas** y localiza la sección **Sincronización privada · GitHub**.
 
 **No pegues ningún token en el repositorio ni en ChatGPT.** El código se publica sin credenciales.
@@ -110,7 +110,7 @@ El almacenamiento local sigue funcionando sin conexión. Los datos se envían a 
 En GitHub abre: `Settings > Developer settings > Personal access tokens > Fine-grained tokens`.
 
 Crea un token restringido a:
-- Resource owner: `jmsett`.
+- Resource owner: `interphase-dev`.
 - Repository access: **Only select repositories** → `nunz-datos` únicamente.
 - Repository permissions: **Contents: Read and write** para el dispositivo de registro; **Contents: Read-only** para un dispositivo de consulta.
 - Expiración definida (GitHub recomienda un vencimiento). Apunta la fecha para renovarlo antes de que caduque.

@@ -1,5 +1,5 @@
 /* Nun’z PWA: caché de archivos de la aplicación, nunca datos del repositorio. */
-const CACHE_NAME = 'nunz-app-shell-v19-export-hd';
+const CACHE_NAME = 'nunz-app-shell-v20-interphase-sync';
 const APP_SHELL = [
   './', './index.html', './github-sync.js', './manifest.webmanifest',
   './assets/nunz-logo.png',
